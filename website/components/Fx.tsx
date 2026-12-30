@@ -40,6 +40,8 @@ export function CountUp({ to, className }: { to: number; className?: string }) {
 }
 
 // Judul yang jatuh per kata seperti jeli. Dibaca utuh oleh pembaca layar karena spasinya tetap ada.
+// Bahasa Mandarin tidak memakai spasi, jadi potongannya ditandai dengan |.
 export function Title({ children, as: Tag = 'h2' }: { children: string; as?: 'h1' | 'h2' }) {
-  return <Tag className="title">{children.split(' ').map((w, i) => <Fragment key={i}>{i ? ' ' : ''}<span style={{ '--i': i } as CSSProperties}>{w}</span></Fragment>)}</Tag>;
+  const cut = children.includes('|') ? '|' : ' ';
+  return <Tag className={Tag === 'h1' ? 'plop' : 'title'}>{children.split(cut).map((w, i) => <Fragment key={i}>{i && cut === ' ' ? ' ' : ''}<span style={{ '--i': i } as CSSProperties}>{w}</span></Fragment>)}</Tag>;
 }

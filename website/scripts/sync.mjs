@@ -18,10 +18,12 @@ if (!fs.existsSync(path.join(root, 'src', 'server.js'))) {
 const catalog = JSON.parse(read('data', 'api-index.json'));
 const count = (kind) => catalog.filter((f) => f.kind === kind).length;
 
-// Teks bahasa Inggris dari aplikasi: X(kunci, "id", "en", "zh")
-const i18n = read('app', 'src', 'i18n.h'), text = {};
-for (const m of i18n.matchAll(/^X\((\w+), ("(?:[^"\\]|\\.)*"), ("(?:[^"\\]|\\.)*"), /gm)) text[m[1]] = JSON.parse(m[3]);
-const actions = Object.fromEntries([...read('app', 'src', 'confirm.cpp').matchAll(/\{ "(\w+)", S_(c_\w+), Icon::\w+, (true|false) \}/g)].map((m) => [m[1], { label: need(text[m[2]], m[2]), danger: m[3] === 'true' }]));
+// Teks jendela persetujuan, sama persis dengan aplikasinya: X(kunci, "id", "en", "zh").
+// Hanya kunci di bawah yang ikut ke website publik; teks lain dari aplikasi tidak boleh ikut.
+const i18n = read('app', 'src', 'i18n.h'), text = { id: {}, en: {}, zh: {} };
+const shown = ['c_title', 'c_to', 'c_over', 'c_fresh', 'c_detail', 'c_undo_backup', 'c_undo_trash', 'c_left', 'c_deny', 'c_trust', 'c_allow', 'c_upload_over', 'c_trash'];
+for (const m of i18n.matchAll(/^X\((\w+), ("(?:[^"\\]|\\.)*"), ("(?:[^"\\]|\\.)*"), ("(?:[^"\\]|\\.)*")\)/gm)) if (shown.includes(m[1])) ['id', 'en', 'zh'].forEach((l, i) => { text[l][m[1]] = JSON.parse(m[i + 2]); });
+for (const k of shown) need(text.zh[k], k);
 
 const tools = [...read('src', 'server.js').matchAll(/^\s*tool\('(\w+)'/gm)].map((m) => m[1]);
 const { AI, WAIT, TRUST } = await import('../../src/approve.js');
@@ -34,11 +36,8 @@ const changelog = read('CHANGELOG.md').replace(/\r/g, '').split(/^## /m).slice(1
 const { version } = JSON.parse(read('package.json'));
 if (need(changelog, 'CHANGELOG.md')[0].version !== version) console.warn(`PERINGATAN: package.json versi ${version}, tetapi catatan terbaru di CHANGELOG.md ${changelog[0].version}.`);
 
-// Hanya teks jendela persetujuan yang dipakai halaman. Teks lain dari aplikasi tidak boleh ikut ke website publik.
-const shown = Object.fromEntries(['c_title', 'c_to', 'c_over', 'c_fresh', 'c_detail', 'c_undo_backup', 'c_undo_trash', 'c_undo_none', 'c_left', 'c_deny', 'c_trust', 'c_allow'].map((k) => [k, need(text[k], k)]));
-
 const system = {
-  version, changelog, text: shown, actions: need(actions, 'daftar tindakan'), tools: need(tools, 'daftar tool').length,
+  version, changelog, text, tools: need(tools, 'daftar tool').length,
   ai: need(AI, 'daftar AI').map((a) => a[1]), languages: (i18n.match(/enum Lang \{([^}]*)\}/)?.[1].match(/LANG_(?!COUNT)\w+/g) || []).length, wait: WAIT, trust: TRUST / 60000,
   functions: { total: catalog.length, read: count('read'), write: count('write'), secret: count('secret'), blocked: count('blocked') },
 };
@@ -50,4 +49,4 @@ const logo = path.join(root, 'logo.png');
 await sharp(logo).resize(960).webp({ quality: 86 }).toFile(path.join(web, 'public', 'logo.webp'));
 await sharp(logo).resize(64).png().toFile(path.join(web, 'app', 'icon.png'));
 // public/og.png (gambar pratinjau link) adalah potret halaman pembuka, tidak dibuat di sini.
-console.log(`Website memakai KapuyPanel ${version}: ${system.functions.total} fungsi, ${system.tools} tool, ${Object.keys(actions).length} tindakan, ${changelog.length} catatan.`);
+console.log(`Website memakai KapuyPanel ${version}: ${system.functions.total} fungsi, ${system.tools} tool, ${changelog.length} catatan.`);

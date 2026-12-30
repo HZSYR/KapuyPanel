@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://kapuypanel.vercel.app"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/HZSYR/KapuyPanel/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
-  <a href="https://kapuypanel.vercel.app/id/"><b>Bahasa Indonesia</b></a>
+  <a href="https://kapuypanel.vercel.app/#how"><b>Live simulation</b></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  🇮🇩&nbsp; Bahasa Indonesia &nbsp;·&nbsp; 🇬🇧&nbsp; English &nbsp;·&nbsp; 🇨🇳&nbsp; 中文
+  <a href="https://kapuypanel.vercel.app/id/">🇮🇩&nbsp; Bahasa Indonesia</a> &nbsp;·&nbsp; <a href="https://kapuypanel.vercel.app/">🇬🇧&nbsp; English</a> &nbsp;·&nbsp; <a href="https://kapuypanel.vercel.app/zh/">🇨🇳&nbsp; 中文</a>
 </p>
 
 <p align="center">
@@ -43,6 +43,29 @@
 > 💬 *“Analyze my domain — change nothing yet.”*
 
 Your assistant prepares the work. KapuyPanel shows you **exactly what will change** in a window on your own screen and waits for your click. Read‑only actions run right away; anything that changes something asks first.
+
+## How it works
+
+```mermaid
+flowchart LR
+  You["You<br>ask in plain words"] --> AI["Your AI<br>picks the right function"]
+  AI --> K{"KapuyPanel<br>on your PC"}
+  K -- "only reads" --> C["Your cPanel<br>does the work"]
+  K -- "changes something" --> W["Window on your screen"]
+  W -- "Allow" --> C
+  W -- "Deny" --> X["Nothing happens"]
+  K -- "account access" --> B["Blocked for AI"]
+```
+
+Your AI never reaches your hosting directly. KapuyPanel sits in between and decides what happens to each request:
+
+| Request | Example | What happens |
+|---|---|---|
+| Only reads | “Is my site healthy?” | Runs right away |
+| Changes something | “Upload this project” | A window shows what will change and waits for your click. Two minutes without an answer means no. |
+| Account access | “Change my cPanel password” | Blocked. Only you can do this, in cPanel. |
+
+**[Try the live simulation](https://kapuypanel.vercel.app/#how)** and click Allow or Deny yourself.
 
 ## Features
 
@@ -97,6 +120,18 @@ KapuyPanel adalah aplikasi Windows gratis untuk **mengelola cPanel pakai AI** (C
 1. Unduh `KapuyPanel.zip` dari halaman [Releases](https://github.com/HZSYR/KapuyPanel/releases/latest), lalu ekstrak.
 2. Buka `KapuyPanel.exe` dan login ke cPanel.
 3. Sambungkan AI kamu, buka ulang editor, lalu minta sesuatu.
+
+**[Lihat simulasi cara kerjanya](https://kapuypanel.vercel.app/id/#how)**
+
+## 中文
+
+KapuyPanel 是一款免费的 Windows 应用，让你用日常语言通过 AI（Claude、Codex、Antigravity）**管理 cPanel**：上传网站、创建邮箱和数据库、设置 DNS 和定时任务、查找 500 错误的原因。每一项改动都要等你点击**允许**。
+
+1. 从 [Releases](https://github.com/HZSYR/KapuyPanel/releases/latest) 页面下载 `KapuyPanel.zip` 并解压。
+2. 打开 `KapuyPanel.exe`，登录 cPanel。
+3. 连接你的 AI，重新打开编辑器，然后提出要求。
+
+**[查看工作原理演示](https://kapuypanel.vercel.app/zh/#how)**
 
 If KapuyPanel saves you time, a ⭐ helps other people find it.
 

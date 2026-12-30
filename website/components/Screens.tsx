@@ -1,22 +1,18 @@
 'use client';
 import ScrollStack, { ScrollStackItem } from './reactbits/ScrollStack';
+import type { Copy } from '@/lib/copy';
 import { base } from '@/lib/system';
 
-const views = [
-  { id: 'files', name: 'Files', text: 'Browse and upload yourself. You don’t need an AI for everything.' },
-  { id: 'health', name: 'Health check', text: 'SSL, PHP version, disk, error log, email records and backups on one page.' },
-  { id: 'accounts', name: 'Accounts', text: 'Log in once per hosting account. Every domain on it is added for you.' },
-  { id: 'security', name: 'Security', text: 'See what the last scan found, with the exact file, and hand it to your AI in one click.' },
-];
+const ids = ['files', 'health', 'accounts', 'security'] as const;
 
-export default function Screens() {
+export default function Screens({ t }: { t: Copy['app'] }) {
   return (
     <ScrollStack useWindowScroll smoothScroll={false} stackPosition="13%" itemDistance={110} itemStackDistance={18} itemScale={.04} dimAmount={.3} rotationAmount={1.2} holdDistance={120} className="screens">
-      {views.map((v) => (
-        <ScrollStackItem key={v.id} itemClassName={`screen ${v.id}`}>
-          <div><h3>{v.name}</h3><p>{v.text}</p></div>
+      {ids.map((id) => (
+        <ScrollStackItem key={id} itemClassName={`screen ${id}`}>
+          <div><h3>{t[id][0]}</h3><p>{t[id][1]}</p></div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${base}/shots/${v.id}.webp`} width={1080} height={720} loading="lazy" alt={`KapuyPanel ${v.name} page with sample data`} />
+          <img src={`${base}/shots/${id}.webp`} width={1080} height={720} loading="lazy" alt={t.alt.replace('%s', t[id][0])} />
         </ScrollStackItem>
       ))}
     </ScrollStack>
