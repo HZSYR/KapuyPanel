@@ -49,9 +49,5 @@ fs.writeFileSync(path.join(web, 'public', 'functions.json'), JSON.stringify(cata
 const logo = path.join(root, 'logo.png');
 await sharp(logo).resize(960).webp({ quality: 86 }).toFile(path.join(web, 'public', 'logo.webp'));
 await sharp(logo).resize(64).png().toFile(path.join(web, 'app', 'icon.png'));
-const mascot = await sharp(logo).resize(520).toBuffer();
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#DDA032' } }).composite([
-  { input: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect y="470" width="1200" height="160" fill="#2E1D10"/><path d="M80 440h60v110a30 30 0 0 1-60 0zM210 440h36v60a18 18 0 0 1-36 0zM560 440h44v90a22 22 0 0 1-44 0zM1080 440h52v120a26 26 0 0 1-52 0z" fill="#DDA032"/></svg>') },
-  { input: mascot, left: 340, top: 55 },
-]).png().toFile(path.join(web, 'public', 'og.png'));
+// public/og.png (gambar pratinjau link) adalah potret halaman pembuka, tidak dibuat di sini.
 console.log(`Website memakai KapuyPanel ${version}: ${system.functions.total} fungsi, ${system.tools} tool, ${Object.keys(actions).length} tindakan, ${changelog.length} catatan.`);

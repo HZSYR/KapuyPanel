@@ -1,6 +1,7 @@
 import Approval from '@/components/Approval';
 import Catalog from '@/components/Catalog';
 import Drips from '@/components/Drips';
+import Faq from '@/components/Faq';
 import { CountUp, Fx, Title } from '@/components/Fx';
 import { Rings, Slime, Sparks } from '@/components/Glow';
 import HeroTalk from '@/components/HeroTalk';
@@ -10,12 +11,19 @@ import Molten from '@/components/Molten';
 import Prompts from '@/components/Prompts';
 import Screens from '@/components/Screens';
 import Steps from '@/components/Steps';
-import { download, list, repo, system } from '@/lib/system';
+import { base, download, list, repo, system } from '@/lib/system';
 
 const steps = [
   ['Download and open', 'Unzip and open KapuyPanel.exe. Keep both files in the same folder. Nothing else to install.'],
   ['Log in to cPanel', 'Use the same username and password as in your browser. An API token works too.'],
   ['Connect your AI', 'Click Connect every AI, then reopen your editor and ask for something.'],
+];
+const faq = [
+  ['Can Claude manage my cPanel?', 'Yes. KapuyPanel runs a cPanel MCP server on your PC and connects it to Claude, Codex and Antigravity. You ask in plain words, and it uses your own cPanel account.'],
+  ['Does it work with shared hosting?', 'Yes, if you can log in to cPanel. Which functions work depends on what your hosting plan allows.'],
+  ['Can the AI change things without asking me?', 'Reading runs right away. Anything that changes your hosting opens a window on your screen and waits for your click. You can also allow edits for 15 minutes.'],
+  ['Is KapuyPanel free?', 'Yes, it is free to download and use. You bring your own AI tool.'],
+  ['What do I need to run it?', 'Windows 10 or 11 and a cPanel account. There is nothing else to install.'],
 ];
 const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
@@ -107,6 +115,13 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section className="ground cocoa ask-first" id="faq">
+          <div className="wrap">
+            <Title>Good questions</Title>
+            <Faq items={faq} lang="en" />
+          </div>
+        </section>
       </main>
 
       <footer className="end">
@@ -117,7 +132,7 @@ export default function Home() {
         <div className="pool"><Slime /><p className="wordmark" aria-hidden="true">KapuyPanel</p></div>
         <div className="wrap legal">
           <p>KapuyPanel is an independent project and is not affiliated with cPanel, L.L.C.</p>
-          <p>Animations by <a href="https://reactbits.dev">React Bits</a>. <a href={repo}>GitHub</a></p>
+          <p>Animations by <a href="https://reactbits.dev">React Bits</a>. <a href={repo}>GitHub</a>, <a href={`${base}/id/`} hrefLang="id" lang="id">Bahasa Indonesia</a></p>
         </div>
       </footer>
     </Sparks>

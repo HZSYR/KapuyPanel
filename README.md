@@ -2,11 +2,17 @@
   <img src=".github/assets/logo.png" width="150" alt="KapuyPanel logo">
 </p>
 
-<h1 align="center">KapuyPanel</h1>
+<h1 align="center">KapuyPanel: cPanel MCP server for Claude, Codex and Antigravity</h1>
 
 <p align="center">
   <b>Tell your hosting what to do.</b><br>
-  Let Claude, Codex and Antigravity run your cPanel — in plain words, and nothing changes until you click <b>Allow</b>.
+  A free Windows app that lets AI manage your cPanel hosting in plain words. Nothing changes until you click <b>Allow</b>.
+</p>
+
+<p align="center">
+  <a href="https://kapuypanel.vercel.app"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/HZSYR/KapuyPanel/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://kapuypanel.vercel.app/id/"><b>Bahasa Indonesia</b></a>
 </p>
 
 <p align="center">
@@ -22,7 +28,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/hero.gif" width="860" alt="KapuyPanel landing">
+  <a href="https://kapuypanel.vercel.app"><img src=".github/assets/hero.gif" width="860" alt="A request is typed, KapuyPanel asks Allow Claude, and the upload is done"></a>
 </p>
 
 ---
@@ -44,7 +50,7 @@ Your assistant prepares the work. KapuyPanel shows you **exactly what will chang
 |---|---|
 | 🪟 **Approval window** | The final yes happens on your screen, where the AI can’t click for you. Allow once, allow 15 minutes, or deny. |
 | 🧰 **902 cPanel functions** | Email, DNS, databases, SSL, PHP, cron, backups and more — the same list your AI searches. |
-| 🛡️ **Daily malware scan** | Checks your hosting for threats every day and alerts you through your AI. Read‑only — your files are never touched. |
+| 🛡️ **Malware check** | Looks over your hosting when your AI opens, up to once a day, and speaks up if something looks wrong. It only reads. |
 | 🔒 **Protected login** | Your cPanel details stay protected and private on your own device. |
 | 🌐 **Three languages** | The app speaks Indonesian, English and Chinese. |
 | ⚡ **No Node.js needed** | Ships as a single app. Download, open, done. |
@@ -72,10 +78,30 @@ Your assistant prepares the work. KapuyPanel shows you **exactly what will chang
 - Nothing on your hosting changes without your **Allow** click.
 - Your login stays **protected and private** on your own device.
 - The security scan only **reads** — nothing is uploaded or modified.
-- Your details are never sent anywhere by this project.
+- Your cPanel login is only used to talk to your own hosting.
+
+## Questions
+
+**Can Claude manage my cPanel?** Yes. KapuyPanel runs a cPanel MCP server on your PC and connects it to Claude, Codex and Antigravity.
+
+**Does it work with shared hosting?** Yes, if you can log in to cPanel. Which functions work depends on your hosting plan.
+
+**Is it free?** Yes. You bring your own AI tool.
+
+**Something not working?** [Open an issue](https://github.com/HZSYR/KapuyPanel/issues) and say what you asked and what happened. Please leave out passwords and tokens.
+
+## Bahasa Indonesia
+
+KapuyPanel adalah aplikasi Windows gratis untuk **mengelola cPanel pakai AI** (Claude, Codex, Antigravity) dengan bahasa sehari-hari: upload website, buat email dan database, atur DNS dan cron, sampai mencari penyebab error 500. Setiap perubahan menunggu kamu klik **Izinkan**.
+
+1. Unduh `KapuyPanel.zip` dari halaman [Releases](https://github.com/HZSYR/KapuyPanel/releases/latest), lalu ekstrak.
+2. Buka `KapuyPanel.exe` dan login ke cPanel.
+3. Sambungkan AI kamu, buka ulang editor, lalu minta sesuatu.
+
+If KapuyPanel saves you time, a ⭐ helps other people find it.
 
 ## Notes
 
 - Independent project — **not affiliated with cPanel, L.L.C.**
 - This repository holds the **website and release builds only**; the application’s source code is not included.
-- Landing‑page background and scrolling text use components from [React Bits](https://reactbits.dev).
+- Website animations use components from [React Bits](https://reactbits.dev).

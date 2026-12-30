@@ -117,7 +117,7 @@ h1 span { display: inline-block; white-space: pre; animation: plop .85s cubic-be
 .ground { position: relative; padding-block: clamp(13rem, 21vw, 19rem) clamp(5rem, 9vw, 8rem); }
 .ground:nth-of-type(1) { z-index: 2; }
 #main > .ground { z-index: calc(9 - var(--n, 1)); } #main { position: relative; z-index: 2; isolation: isolate; overflow-x: clip; }
-#main > :nth-child(2) { --n: 2; } #main > :nth-child(3) { --n: 3; } #main > :nth-child(4) { --n: 4; } #main > :nth-child(5) { --n: 5; } #main > :nth-child(6) { --n: 6; }
+#main > :nth-child(2) { --n: 2; } #main > :nth-child(3) { --n: 3; } #main > :nth-child(4) { --n: 4; } #main > :nth-child(5) { --n: 5; } #main > :nth-child(6) { --n: 6; } #main > :nth-child(7) { --n: 7; }
 .cocoa { background: var(--cocoa); }
 .cream { background: var(--cream); color: var(--ink); --muted: #6E4E1F; --light: #8A5712; --olive: #55650F; --rose: #931028; --panel: #F0DC9C; --panel-hi: #E6CB7B; }
 .maroon { background: radial-gradient(circle at 75% 45%, #B51B37, var(--maroon) 50%); --muted: #FFD9C9; }
@@ -183,6 +183,10 @@ h1 span { display: inline-block; white-space: pre; animation: plop .85s cubic-be
 .steps { counter-reset: s; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
 .steps li { counter-increment: s; padding: 1.8rem; border-radius: 1.6rem; background: var(--ink); color: var(--cream); rotate: -2deg; box-shadow: 0 1.2rem 2.4rem rgb(28 16 7 / .3); } .steps li:nth-child(2) { rotate: 1.5deg; margin-top: 2.5rem; transition-delay: .1s; } .steps li:nth-child(3) { rotate: -1deg; transition-delay: .2s; }
 .steps li::before { content: counter(s); display: block; font: 400 clamp(5rem, 9vw, 8rem)/.9 var(--display), sans-serif; color: var(--gold); margin-bottom: 1.2rem; } .steps b { display: block; font: 400 1.7rem/1.1 var(--display), sans-serif; margin-bottom: .6rem; } .steps span { color: var(--muted); }
+
+/* tanya jawab */
+.ask-first { padding-top: 0; } .faq { margin-top: clamp(2rem, 4vw, 3.25rem); max-width: 60rem; } .faq summary { font-size: clamp(1.15rem, 1.8vw, 1.45rem); } .faq p { max-width: 64ch; margin-top: .7rem; color: var(--muted); }
+.shot { display: block; width: min(100%, 60rem); height: auto; border: 3px solid var(--ink); border-radius: 1rem; box-shadow: 0 2rem 4.5rem rgb(0 0 0 / .4); }
 
 /* penutup: tulisan raksasa yang tersingkap saat lendir lewat di belakangnya */
 .end { position: relative; z-index: 1; background: var(--ink); color: var(--muted); overflow: hidden; }
