@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.9.0-DDA032">
+  <img src="https://img.shields.io/badge/version-0.10.0-DDA032">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2E1D10?logo=windows&logoColor=white">
   <img src="https://img.shields.io/badge/Node.js-not%20needed-B9C95A">
   <img src="https://img.shields.io/badge/AI-Claude%20%7C%20Codex%20%7C%20Antigravity-F6CF6B">
