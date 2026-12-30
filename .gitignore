@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+website/.next/
+website/out/
+website/next-env.d.ts
