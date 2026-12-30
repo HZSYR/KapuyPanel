@@ -14,8 +14,8 @@ const en = {
   nav: { how: 'How it works', features: 'Features', app: 'The app', security: 'Security', get: 'Download' },
   hero: {
     title: 'Tell your hosting what to do.', text: 'KapuyPanel connects Claude, Codex, and Antigravity to your cPanel. Ask in plain words, look at what will change, and click Allow.',
-    get: 'Download for Windows', github: 'View on GitHub', small: 'Free. Version %s. The app speaks English, Indonesian and Chinese.', done: 'Done',
-    asks: [['Upload this project to my shop', 'Upload 4 files'], ['Add a cron job for 2 a.m.', 'Add a cron job'], ['Make an email for support', 'Create support@example.com']],
+    get: 'Download for Windows', github: 'View on GitHub', small: 'Free. Version %s. The app speaks English, Indonesian and Chinese.',
+    asks: ['Upload this project to my shop', 'Add a cron job for 2 a.m.', 'Make an email for support'],
   },
   sim: {
     title: 'How KapuyPanel works', lead: 'Your AI does the thinking. KapuyPanel sits between the AI and your hosting, and lets nothing change without you. Pick a request and watch it travel.',
@@ -86,8 +86,8 @@ const id: Copy = {
   nav: { how: 'Cara kerja', features: 'Fitur', app: 'Aplikasi', security: 'Keamanan', get: 'Unduh' },
   hero: {
     title: 'Suruh hosting kamu kerja.', text: 'KapuyPanel menyambungkan Claude, Codex, dan Antigravity ke cPanel kamu. Minta dengan bahasa sehari-hari, lihat apa yang akan berubah, lalu klik Izinkan.',
-    get: 'Unduh untuk Windows', github: 'Lihat di GitHub', small: 'Gratis. Versi %s. Aplikasinya berbahasa Indonesia, Inggris, dan Mandarin.', done: 'Selesai',
-    asks: [['Upload project ini ke toko saya', 'Upload 4 file'], ['Buat cron job jam 2 pagi', 'Tambah cron job'], ['Buatkan email untuk support', 'Buat support@example.com']],
+    get: 'Unduh untuk Windows', github: 'Lihat di GitHub', small: 'Gratis. Versi %s. Aplikasinya berbahasa Indonesia, Inggris, dan Mandarin.',
+    asks: ['Upload project ini ke toko saya', 'Buat cron job jam 2 pagi', 'Buatkan email untuk support'],
   },
   sim: {
     title: 'Begini cara kerja KapuyPanel', lead: 'AI yang berpikir. KapuyPanel berdiri di antara AI dan hosting kamu, dan tidak membiarkan apa pun berubah tanpa izinmu. Pilih satu permintaan, lalu ikuti perjalanannya.',
@@ -161,8 +161,8 @@ const zh: Copy = {
   nav: { how: '工作原理', features: '功能', app: '应用', security: '安全', get: '下载' },
   hero: {
     title: '主机的事，|说一声|就好。', text: 'KapuyPanel 把 Claude、Codex 和 Antigravity 连接到你的 cPanel。用日常语言提出要求，看清会改什么，再点击“允许”。',
-    get: '下载 Windows 版', github: '在 GitHub 查看', small: '免费。版本 %s。应用支持中文、英文和印尼文。', done: '完成',
-    asks: [['把这个项目上传到我的商店', '上传 4 个文件'], ['添加凌晨 2 点的定时任务', '添加定时任务'], ['给客服建一个邮箱', '创建 support@example.com']],
+    get: '下载 Windows 版', github: '在 GitHub 查看', small: '免费。版本 %s。应用支持中文、英文和印尼文。',
+    asks: ['把这个项目上传到我的商店', '添加凌晨 2 点的定时任务', '给客服建一个邮箱'],
   },
   sim: {
     title: 'KapuyPanel |是怎么|工作的', lead: 'AI 负责思考。KapuyPanel 守在 AI 和你的主机之间，没有你的同意，什么都不会改变。选一个请求，看看它怎么走。',

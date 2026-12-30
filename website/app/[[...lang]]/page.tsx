@@ -41,7 +41,7 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
             <div className="cta"><a className="btn dark" href={download}>{t.hero.get}</a><a className="btn line" href={repo}>{t.hero.github}</a></div>
             <p className="small">{t.hero.small.replace('%s', system.version)}</p>
           </div>
-          <div className="stage"><Mascot alt={t.mascot} /><HeroTalk asks={t.hero.asks} title={app.c_title.replace('AI', 'Claude')} allow={app.c_allow} done={t.hero.done} /></div>
+          <div className="stage"><Mascot alt={t.mascot} /><HeroTalk asks={t.hero.asks} /></div>
         </div>
         <Drips />
       </header>

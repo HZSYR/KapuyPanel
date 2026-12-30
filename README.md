@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <a href="https://kapuypanel.vercel.app"><img src=".github/assets/hero.gif" width="860" alt="A request is typed, KapuyPanel asks Allow Claude, and the upload is done"></a>
+  <a href="https://kapuypanel.vercel.app"><img src=".github/assets/hero.gif" width="860" alt="The KapuyPanel website: requests being typed next to the golden slime mascot"></a>
 </p>
 
 ---
