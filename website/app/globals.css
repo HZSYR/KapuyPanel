@@ -191,12 +191,26 @@ h1 span { display: inline-block; animation: plop .85s calc(80ms + var(--i) * 70m
 .watch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem; align-items: center; } .watch h2 { font-size: clamp(2.4rem, 5.4vw, 4.8rem); } .watch h3 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); color: var(--light); } .watch .lead { margin-bottom: 2.4rem; max-width: 46ch; } .watch h3 + .lead { margin-top: .7rem; margin-bottom: 0; }
 .lair { position: relative; display: grid; place-items: center; } .lair .mascot { width: 82%; } .rings { position: absolute; width: 175%; aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); }
 
-/* langkah */
-.steps-box { position: relative; margin-top: clamp(3rem, 6vw, 5rem); }
-.pipe { position: absolute; left: -10%; top: 18%; width: 120%; height: 9rem; overflow: visible; } .pipe path { fill: none; stroke: rgb(28 16 7 / .18); stroke-width: 26; stroke-linecap: round; } .pipe .flow { stroke: var(--maroon); }
-.steps { counter-reset: s; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
-.steps li { counter-increment: s; padding: 1.8rem; border-radius: 1.6rem; background: var(--ink); color: var(--cream); rotate: -2deg; box-shadow: 0 1.2rem 2.4rem rgb(28 16 7 / .3); } .steps li:nth-child(2) { rotate: 1.5deg; margin-top: 2.5rem; transition-delay: .1s; } .steps li:nth-child(3) { rotate: -1deg; transition-delay: .2s; }
-.steps li::before { content: counter(s); display: block; font: 400 clamp(5rem, 9vw, 8rem)/.9 var(--display), sans-serif; color: var(--gold); margin-bottom: 1.2rem; } .steps b { display: block; font: 400 1.7rem/1.1 var(--display), sans-serif; margin-bottom: .6rem; } .steps span { color: var(--muted); }
+/* langkah: kartu aktif terangkat dan memperagakan langkahnya, lalu lendir mengalir ke kartu berikutnya */
+.steps { --gap: clamp(2.5rem, 5vw, 4.5rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: clamp(3rem, 6vw, 5rem); }
+.steps li { position: relative; } .steps li:nth-child(2) { transition-delay: .12s; } .steps li:nth-child(3) { transition-delay: .24s; }
+.step { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; border: 4px solid var(--ink); border-radius: 2rem; overflow: hidden; background: var(--ink); color: var(--cream); box-shadow: 0 .6rem 0 var(--ink); transition: transform .55s cubic-bezier(.2, 1.5, .4, 1), box-shadow .55s; }
+.steps [data-state=on] .step { transform: translateY(-1rem); box-shadow: 0 1.6rem 0 var(--ink), 0 3rem 3rem rgb(28 16 7 / .35); }
+.art { padding: 1.6rem 1.2rem; border-bottom: 4px solid var(--ink); background: radial-gradient(circle at 50% 40%, #FFF6D6, var(--light) 75%); } .steps li:nth-child(2) .art { background: radial-gradient(circle at 50% 40%, #FFD9CE, #E9A08C 75%); } .steps li:nth-child(3) .art { background: radial-gradient(circle at 50% 40%, #FBF0C4, #E6CB7B 75%); }
+.art svg { display: block; width: 100%; height: auto; overflow: visible; } .art text { font: 400 16px var(--latin), sans-serif; fill: #1C1007; } .art g, .art rect, .art image, .art circle { transform-box: fill-box; transform-origin: center; }
+.say { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; padding: 1.6rem 1.5rem 1.8rem; } .say i { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50% 50% 50% .5rem; font: 400 2.1rem/1 var(--display), sans-serif; background: var(--panel-hi); color: var(--light); transition: background-color .3s, color .3s, transform .5s cubic-bezier(.2, 1.7, .4, 1); }
+.say { align-content: start; align-items: center; } .say > div { display: contents; } .say b { font: 400 1.7rem/1.1 var(--display), sans-serif; } .say p { grid-column: 1 / -1; color: var(--muted); }
+.steps [data-state=on] .say i { background: var(--gold); color: var(--ink); transform: scale(1.14) rotate(-6deg); } .steps [data-state=done] .say i { background: var(--olive); color: var(--ink); }
+.link { position: absolute; z-index: 0; left: calc(100% - .5rem); top: 7rem; width: calc(var(--gap) + 1rem); height: 1.9rem; border: 4px solid var(--ink); background: #B97C1E; overflow: hidden; } .link u { position: absolute; inset: 0; background: linear-gradient(#FFA496 0 22%, transparent 22%) 0 .2rem no-repeat, var(--maroon); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s; }
+.steps [data-state=done] .link u { transform: none; } .steps [data-state=on] .link u { transform: none; animation: pour 3.8s linear; } @keyframes pour-down { 0%, 70% { transform: scaleY(0); } 98%, 100% { transform: none; } } @keyframes pour { 0%, 70% { transform: scaleX(0); } 98%, 100% { transform: none; } }
+[data-state=on] .zip { animation: zip 1s cubic-bezier(.3, .7, .3, 1); } @keyframes zip { 0%, 30% { transform: none; } 15%, 45% { transform: rotate(-3deg); } 30% { transform: rotate(3deg); } 65% { transform: scale(1.1, .86); } 82% { transform: scale(.96, 1.06); } }
+[data-state=on] .pull { animation: pull .7s ease-in-out backwards; } @keyframes pull { from { transform: translateY(-34px); } }
+[data-state=on] .exe { animation: exe .9s .65s cubic-bezier(.2, 1.3, .4, 1) backwards; } [data-state=on] .exe.b { --x: -66px; animation-delay: .85s; } @keyframes exe { from { opacity: 0; transform: translate(var(--x, 66px), 110px) scale(.2) rotate(20deg); } }
+[data-state=on] .gear { animation: gear 2.6s 1.1s ease-in-out; } @keyframes gear { to { transform: rotate(360deg); } }
+.user, .tick, .cable { stroke-dasharray: 1; } [data-state=on] .user { animation: draw .7s .15s backwards; } @keyframes draw { from { stroke-dashoffset: 1; } }
+[data-state=on] .dots circle { animation: dot .3s cubic-bezier(.2, 1.7, .4, 1) backwards; } @keyframes dot { from { transform: scale(0); } }
+[data-state=on] .enter { animation: enter .5s 1.8s cubic-bezier(.3, .7, .3, 1); } @keyframes enter { 40% { transform: scale(.92, .82); } 70% { transform: scale(1.05, 1.08); } } [data-state=on] .tick { animation: draw .45s 2.1s backwards; }
+[data-state=on] .cable { animation: draw .6s backwards; } [data-state=on] .ai { animation: lit .55s cubic-bezier(.2, 1.6, .4, 1) backwards; } @keyframes lit { from { transform: scale(.75); filter: grayscale(1) brightness(.75); } } [data-state=on] .kapuy { animation: gulp 1.1s 1.9s cubic-bezier(.3, .7, .3, 1); } @keyframes gulp { 25% { transform: scale(1.18, .8); } 50% { transform: scale(.9, 1.12); } 75% { transform: scale(1.05, .96); } }
 
 /* tanya jawab */
 .ask-first { padding-top: 0; } .faq { margin-top: clamp(2rem, 4vw, 3.25rem); max-width: 60rem; } .faq summary { font-size: clamp(1.15rem, 1.8vw, 1.45rem); } .faq p { max-width: 64ch; margin-top: .7rem; color: var(--muted); }
@@ -219,7 +233,7 @@ h1 span { display: inline-block; animation: plop .85s calc(80ms + var(--i) * 70m
   .job.spotlight-card { grid-column: span 6; } .job.upload, .job.data { grid-column: 1 / -1; }
   .screen.scroll-stack-card { grid-template-columns: 1fr; align-content: start; height: min(29rem, 78svh); } .screen img { width: 125%; }
   .lair { width: min(100%, 26rem); margin: 3rem auto 0; } .rings { width: 140%; }
-  .steps { grid-template-columns: 1fr; } .steps li:nth-child(2) { margin-top: 0; } .pipe { display: none; }
+  .steps { grid-template-columns: minmax(0, 30rem); justify-content: center; --gap: 2.6rem; } .link { left: 50%; top: calc(100% - .2rem); width: 1.9rem; height: calc(var(--gap) + .4rem); translate: -50% 0; } .link u { background: var(--maroon); transform: scaleY(0); transform-origin: 50% 0; } .steps [data-state=on] .link u { animation-name: pour-down; } .steps [data-state=on] .step { transform: none; box-shadow: 0 .6rem 0 var(--ink); }
 }
 @media (max-width: 60rem) {
   .scenes { grid-template-columns: 1fr 1fr; } .now { grid-template-columns: 1fr; } .now ol { display: flex; gap: .4rem; padding: 1rem; border-right: 0; border-bottom: 3px solid var(--ink); justify-content: center; } .now ol button { display: block; padding: .3rem; width: auto; font-size: 0; } .now ol i { width: 2.2rem; }
