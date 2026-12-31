@@ -1,24 +1,27 @@
 'use client';
 import { useEffect, useId, useRef } from 'react';
 import { base } from '@/lib/system';
-import { useStill } from '@/lib/hooks';
+import { useInView, useStill } from '@/lib/hooks';
 
 // Matanya mengikuti kursor. Pupil digambar ulang di atas logo; koordinat memakai ukuran asli logo (1254).
 const EYES = [[808, 447], [877, 442]];
 
 export default function Mascot({ alt = '' }: { alt?: string }) {
-  const box = useRef<HTMLDivElement>(null), pupils = useRef<SVGGElement>(null), still = useStill(), eyes = useId();
+  const box = useRef<HTMLDivElement>(null), pupils = useRef<SVGGElement>(null), still = useStill(), seen = useInView(box), eyes = useId();
   useEffect(() => {
-    if (still) return;
-    const move = (e: PointerEvent) => {
-      const b = box.current!.getBoundingClientRect(), dx = e.clientX - (b.left + b.width * .67), dy = e.clientY - (b.top + b.height * .355), far = Math.hypot(dx, dy) || 1, pull = Math.min(1, far / 260);
+    if (still || !seen) return;
+    let frame = 0, x = 0, y = 0;
+    const look = () => {
+      frame = 0;
+      const b = box.current!.getBoundingClientRect(), dx = x - (b.left + b.width * .67), dy = y - (b.top + b.height * .355), far = Math.hypot(dx, dy) || 1, pull = Math.min(1, far / 260);
       pupils.current!.style.transform = `translate(${(dx / far) * pull * 15}px, ${(dy / far) * pull * 9 + 3}px)`;
       box.current!.style.setProperty('--rx', `${Math.max(-1, Math.min(1, -dy / 700)) * 9}deg`);
       box.current!.style.setProperty('--ry', `${Math.max(-1, Math.min(1, dx / 900)) * 12}deg`);
     };
+    const move = (e: PointerEvent) => { x = e.clientX; y = e.clientY; if (!frame) frame = requestAnimationFrame(look); };
     addEventListener('pointermove', move, { passive: true });
-    return () => removeEventListener('pointermove', move);
-  }, [still]);
+    return () => { cancelAnimationFrame(frame); removeEventListener('pointermove', move); };
+  }, [still, seen]);
   return (
     <div ref={box} className="mascot"><div className="jelly" onPointerDown={(e) => { const el = e.currentTarget; el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke'); }} onAnimationEnd={(e) => { if (e.animationName === 'poke') e.currentTarget.classList.remove('poke'); }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

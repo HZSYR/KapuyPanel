@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Lilita_One, Rubik, ZCOOL_KuaiLe } from 'next/font/google';
+import Loader from '@/components/Loader';
 import { copies, langPath, langTag, langs, type Lang } from '@/lib/copy';
 import { base, site } from '@/lib/system';
 import '../globals.css';
@@ -7,6 +8,10 @@ import '../globals.css';
 const display = Lilita_One({ weight: '400', subsets: ['latin'], variable: '--latin' });
 const body = Rubik({ subsets: ['latin'], variable: '--body' });
 const hanzi = ZCOOL_KuaiLe({ weight: '400', subsets: ['latin'], variable: '--hanzi', preload: false });
+
+// Dijalankan sebelum halaman digambar. Efek masuk hanya aktif kalau kelas 'fx' ada, dan pengamannya
+// membuka halaman setelah 6 detik kalau skrip utama gagal dimuat, jadi pengunjung tidak pernah terjebak.
+const boot = `(function(d,w){var c=d.documentElement.classList,s;try{s=sessionStorage.getItem('kp-in')}catch(e){}c.add('fx');if(!s&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('loading');w.__kp=setTimeout(function(){c.remove('fx','loading')},6000)})(document,window)`;
 
 type Props = { children: React.ReactNode; params: Promise<{ lang?: string[] }> };
 export const dynamicParams = false;
@@ -27,9 +32,10 @@ export const viewport: Viewport = { themeColor: '#DDA032' };
 export default async function Layout({ children, params }: Props) {
   const lang = await pick(params);
   return (
-    <html lang={langTag[lang]} className={`${display.variable} ${body.variable} ${lang === 'zh' ? hanzi.variable : ''}`}>
+    <html lang={langTag[lang]} suppressHydrationWarning className={`${display.variable} ${body.variable} ${lang === 'zh' ? hanzi.variable : ''}`}>
       <body>
-        <noscript><style>{'.title span,.rise{opacity:1!important;transform:none!important}'}</style></noscript>
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <Loader />
         {children}
       </body>
     </html>

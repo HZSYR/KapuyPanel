@@ -13,7 +13,12 @@ export function Fx() {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    // Bagian yang jauh dari layar berhenti bergerak supaya prosesor dan baterai tidak terpakai.
+    const rest = (entries: IntersectionObserverEntry[]) => entries.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting));
+    const rooms = new IntersectionObserver(rest, { rootMargin: '200px 0px' }), parts = new IntersectionObserver(rest);
+    document.querySelectorAll('.hero, .ground, .end').forEach((e) => rooms.observe(e));
+    document.querySelectorAll('.job, .prompts, .board').forEach((e) => parts.observe(e));
+    return () => { io.disconnect(); rooms.disconnect(); parts.disconnect(); };
   }, []);
   return null;
 }

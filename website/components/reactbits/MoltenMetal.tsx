@@ -1,5 +1,6 @@
 'use client';
 
+import { drop } from '@/lib/quality';
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import './MoltenMetal.css';
 
@@ -349,6 +350,8 @@ export default function MoltenMetal({
       return undefined;
     }
 
+    // KapuyPanel: turun ke versi ringan kalau kartu grafis menyerah
+    canvas.addEventListener('webglcontextlost', () => { if (canvas.isConnected) drop(); });
     const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
     const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
     const program = gl.createProgram();

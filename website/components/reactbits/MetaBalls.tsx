@@ -1,5 +1,6 @@
 'use client';
 
+import { drop } from '@/lib/quality';
 import { useEffect, useRef, type CSSProperties } from 'react';
 
 import './MetaBalls.css';
@@ -259,6 +260,9 @@ const MetaBalls = ({
     if (!container || !canvas) return;
     const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
     if (!gl) return;
+    // KapuyPanel: turun ke versi ringan kalau kartu grafis menyerah
+    const onLost = () => { if (canvas.isConnected) drop(); };
+    canvas.addEventListener('webglcontextlost', onLost);
 
     const program = gl.createProgram() as WebGLProgram;
     gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
@@ -588,7 +592,7 @@ const MetaBalls = ({
         const count = clamp(Math.round(s.ballCount), 0, MAX_BALLS);
         const look = presence();
         moveCursor(dt, s, look);
-        const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+        const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
         for (let i = 0; i < steps; i++) step(dt / steps, s, count, look);
         deform(cursor, dt, s);
         cursor.pulseVelocity += (-170 * cursor.pulse - 2 * 0.42 * 13 * cursor.pulseVelocity) * dt;
@@ -656,6 +660,9 @@ const MetaBalls = ({
       window.removeEventListener('pointercancel', onLift);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      // KapuyPanel: lepaskan memori grafis; tanpa ini kanvas lama menumpuk sampai browser crash
+      requestAnimationFrame(() => { if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext(); });
       engineRef.current = null;
     };
   }, []);
