@@ -25,7 +25,7 @@ const shown = ['c_title', 'c_to', 'c_over', 'c_fresh', 'c_detail', 'c_undo_backu
 for (const m of i18n.matchAll(/^X\((\w+), ("(?:[^"\\]|\\.)*"), ("(?:[^"\\]|\\.)*"), ("(?:[^"\\]|\\.)*")\)/gm)) if (shown.includes(m[1])) ['id', 'en', 'zh'].forEach((l, i) => { text[l][m[1]] = JSON.parse(m[i + 2]); });
 for (const k of shown) need(text.zh[k], k);
 
-const tools = [...read('src', 'server.js').matchAll(/^\s*tool\('(\w+)'/gm)].map((m) => m[1]);
+const tools = [...(read('src', 'server.js') + read('src', 'wptools.js')).matchAll(/^\s*tool\('(\w+)'/gm)].map((m) => m[1]);
 const { AI, WAIT, TRUST } = await import('../../src/approve.js');
 
 const changelog = read('CHANGELOG.md').replace(/\r/g, '').split(/^## /m).slice(1).map((part) => {

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.11.0-DDA032">
+  <img src="https://img.shields.io/badge/version-0.12.0-DDA032">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2E1D10?logo=windows&logoColor=white">
   <img src="https://img.shields.io/badge/Node.js-not%20needed-B9C95A">
   <img src="https://img.shields.io/badge/AI-Claude%20%7C%20Codex%20%7C%20Antigravity-F6CF6B">
@@ -73,6 +73,7 @@ Your AI never reaches your hosting directly. KapuyPanel sits in between and deci
 |---|---|
 | 🪟 **Approval window** | The final yes happens on your screen, where the AI can’t click for you. Allow once, allow 15 minutes, or deny. |
 | 🎚️ **AI permissions** | Tired of clicking? Choose ask every time, automatic edits, or full access. |
+| 📝 **WordPress** | Install, reinstall, delete, back up and restore. Manage accounts, plugins, themes and posts, even when a plugin breaks the site. |
 | 🧰 **902 cPanel functions** | Email, DNS, databases, SSL, PHP, cron, backups and more — the same list your AI searches. |
 | 🛡️ **Malware check** | Looks over your hosting when your AI opens, up to once a day, and speaks up if something looks wrong. It only reads. |
 | 🔒 **Protected login** | Your cPanel details stay protected and private on your own device. |
