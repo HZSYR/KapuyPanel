@@ -8,7 +8,7 @@ export const langPath: Record<Lang, string> = { en: '/', id: '/id/', zh: '/zh/' 
 
 const en = {
   metaTitle: 'KapuyPanel: manage cPanel with Claude, Codex and Antigravity',
-  metaText: 'Free Windows app and cPanel MCP server. Run your hosting from Claude, Codex and Antigravity in plain words: files, email, DNS, databases, SSL. Nothing changes until you click Allow.',
+  metaText: 'Free Windows app and cPanel MCP server. Run your hosting from Claude, Codex and Antigravity in plain words: files, email, DNS, databases, SSL. You decide how often it asks.',
   keywords: ['cPanel MCP server', 'cPanel AI', 'manage cPanel with Claude', 'Claude Code cPanel', 'Codex cPanel', 'Antigravity cPanel', 'web hosting AI', 'cPanel Windows app'],
   skip: 'Skip to content', language: 'Language', mascot: 'The KapuyPanel mascot, a grinning ball of golden slime',
   nav: { how: 'How it works', features: 'Features', app: 'The app', security: 'Security', get: 'Download' },
@@ -46,13 +46,13 @@ const en = {
     upload: ['Put a project online', 'Point at a folder and name the site. Files that would be replaced are backed up first.'], error: ['Find out why it broke', 'Your AI reads the error log and points to the line that failed.'],
     mail: ['Create email addresses', 'New mailboxes and forwarders, without the menus.'], cron: ['Run things at night', 'Say when, in normal words. The cron line is written for you.'],
     ssl: ['Keep the padlock closed', 'See when a certificate runs out, and renew it before visitors notice.'], undo: ['Change your mind', 'Deleted files go to Trash, so you can still bring them back in cPanel.'],
-    data: ['Set up a database', 'Database, user and access in one go. Anything that touches your data always asks you first.'],
+    data: ['Set up a database', 'Database, user and access in one go. Anything that touches your data asks you first, unless you turn on full access.'],
   },
   catalog: {
     title: 'cPanel functions, one request away', lead: 'This is the same list your AI searches. What works for you depends on your hosting plan.', label: 'What do you want to do?', hint: 'Try “email”, “cron” or “ssl”',
     failed: 'The list could not be loaded. Reload the page to try again.', count: '%a of %b functions', loading: 'Loading the list', none: 'No match for “%s”', noneHint: 'Try one simpler English word, such as “domain”.',
     kinds: { read: 'Runs right away', write: 'Asks you first', secret: 'Asks you first', blocked: 'Only you, in cPanel' },
-    rules: ['only read, so they run right away', 'change something, so you confirm each one', 'show secrets, so you confirm those too', 'touch account access and stay blocked for AI'],
+    rules: ['only read, so they run right away', 'change something, so it asks you first', 'show secrets, so it asks you too', 'touch account access and stay blocked for AI'],
   },
   app: {
     title: 'It’s also a good app without the AI', alt: 'KapuyPanel %s page with sample data',
@@ -69,7 +69,7 @@ const en = {
     title: 'Good questions', items: [
       ['Can Claude manage my cPanel?', 'Yes. KapuyPanel runs a cPanel MCP server on your PC and connects it to Claude, Codex and Antigravity. You ask in plain words, and it uses your own cPanel account.'],
       ['Does it work with shared hosting?', 'Yes, if you can log in to cPanel. Which functions work depends on what your hosting plan allows.'],
-      ['Can the AI change things without asking me?', 'Reading runs right away. Anything that changes your hosting opens a window on your screen and waits for your click. You can also allow edits for 15 minutes.'],
+      ['Can the AI change things without asking me?', 'Reading runs right away. Anything that changes your hosting opens a window on your screen and waits for your click. That is the default. If you get tired of clicking, choose automatic edits or full access on the AI permissions page.'],
       ['Is KapuyPanel free?', 'Yes, it is free to download and use. You bring your own AI tool.'],
       ['What do I need to run it?', 'Windows 10 or 11 and a cPanel account. There is nothing else to install.'],
     ],
@@ -80,7 +80,7 @@ export type Copy = typeof en;
 
 const id: Copy = {
   metaTitle: 'KapuyPanel: kelola cPanel pakai AI (Claude, Codex, Antigravity)',
-  metaText: 'Aplikasi Windows gratis untuk mengelola hosting cPanel pakai AI dengan bahasa sehari-hari: file, email, DNS, database, SSL. Tidak ada yang berubah sebelum kamu klik Izinkan.',
+  metaText: 'Aplikasi Windows gratis untuk mengelola hosting cPanel pakai AI dengan bahasa sehari-hari: file, email, DNS, database, SSL. Kamu yang menentukan seberapa sering AI bertanya.',
   keywords: ['kelola cPanel pakai AI', 'cPanel Claude', 'cPanel MCP server', 'aplikasi hosting AI', 'cPanel bahasa Indonesia'],
   skip: 'Langsung ke isi', language: 'Bahasa', mascot: 'Maskot KapuyPanel, bola lendir emas yang menyeringai',
   nav: { how: 'Cara kerja', features: 'Fitur', app: 'Aplikasi', security: 'Keamanan', get: 'Unduh' },
@@ -118,13 +118,13 @@ const id: Copy = {
     upload: ['Online-kan project', 'Tunjuk foldernya dan sebut websitenya. File yang akan ditimpa dibackup dulu.'], error: ['Cari tahu kenapa rusak', 'AI membaca error log dan menunjukkan baris yang bermasalah.'],
     mail: ['Buat alamat email', 'Mailbox dan forwarder baru, tanpa cari-cari menu.'], cron: ['Jalankan tugas malam hari', 'Sebut jamnya dengan bahasa biasa. Baris cron-nya dibuatkan.'],
     ssl: ['Gembok selalu terkunci', 'Lihat kapan sertifikat habis, dan perpanjang sebelum pengunjung sadar.'], undo: ['Berubah pikiran', 'File yang dihapus masuk Trash, jadi masih bisa dikembalikan di cPanel.'],
-    data: ['Siapkan database', 'Database, user, dan aksesnya sekaligus. Apa pun yang menyentuh datamu selalu tanya dulu.'],
+    data: ['Siapkan database', 'Database, user, dan aksesnya sekaligus. Apa pun yang menyentuh datamu tanya dulu, kecuali kamu menyalakan Akses penuh.'],
   },
   catalog: {
     title: 'fungsi cPanel, tinggal minta', lead: 'Ini daftar yang sama dengan yang dicari AI kamu. Namanya berbahasa Inggris, seperti di cPanel. Yang bisa dipakai tergantung paket hosting kamu.', label: 'Mau melakukan apa?', hint: 'Coba “email”, “cron”, atau “ssl”',
     failed: 'Daftar gagal dimuat. Muat ulang halaman untuk mencoba lagi.', count: '%a dari %b fungsi', loading: 'Memuat daftar', none: 'Tidak ada yang cocok dengan “%s”', noneHint: 'Coba satu kata bahasa Inggris yang lebih sederhana, misalnya “domain”.',
     kinds: { read: 'Langsung jalan', write: 'Tanya kamu dulu', secret: 'Tanya kamu dulu', blocked: 'Hanya kamu, di cPanel' },
-    rules: ['hanya membaca, jadi langsung jalan', 'mengubah sesuatu, jadi kamu setujui satu per satu', 'menampilkan rahasia, jadi kamu setujui juga', 'menyentuh akses akun dan selalu diblokir untuk AI'],
+    rules: ['hanya membaca, jadi langsung jalan', 'mengubah sesuatu, jadi tanya kamu dulu', 'menampilkan rahasia, jadi tanya kamu juga', 'menyentuh akses akun dan selalu diblokir untuk AI'],
   },
   app: {
     title: 'Tanpa AI pun tetap enak dipakai', alt: 'Halaman %s KapuyPanel dengan data contoh',
@@ -137,7 +137,7 @@ const id: Copy = {
   },
   start: { title: 'Tiga langkah, langsung jalan', steps: [['Unduh dan buka', 'Ekstrak zip-nya, lalu buka KapuyPanel.exe. Simpan kedua file di folder yang sama. Tidak perlu memasang apa pun lagi.'], ['Login ke cPanel', 'Pakai username dan password yang sama seperti di browser. API token juga bisa.'], ['Sambungkan AI', 'Klik Hubungkan semua AI, buka ulang editor kamu, lalu minta sesuatu.']] },
   updates: { title: 'Yang baru', tr: {
-    '0.10.1': ['Menghubungkan AI sudah normal lagi', ['Diperbaiki: tombol "Hubungkan semua AI" berhenti karena error npm.', 'Diperbaiki: jendela Izinkan dan pemeriksaan otomatis tidak mau terbuka dari aplikasi yang diunduh.', 'Kalau kamu memakai 0.9.0 atau 0.10.0, silakan perbarui.']], '0.10.0': ['Setiap chat baru langsung kenal KapuyPanel', ['Chat baru otomatis dikenalkan ke KapuyPanel, jadi AI tahu apa saja yang bisa dikerjakan dan caranya.', 'Halaman Koneksi AI punya prompt siap pakai. Salin, lalu tempel di chat mana pun.', 'Bahasa prompt mengikuti bahasa aplikasi: Indonesia, Inggris, atau Mandarin.']], '0.9.0': ['Jalan sendiri', ['KapuyPanel sekarang jalan sendiri. Tidak perlu lagi memasang Node.js.', 'Cukup unduh dan buka.']], '0.8.1': ['Pertama buka lebih lancar', ['Windows lebih mengenali aplikasinya saat pertama kali dibuka.']],
+    '0.11.0': ['Atur seberapa sering AI bertanya', ['Halaman baru Izin AI dengan tiga mode: Selalu tanya, Edit otomatis, dan Akses penuh.', 'Edit otomatis: edit dan upload langsung jalan karena versi lamanya disimpan. Menghapus dan mengubah database tetap bertanya.', 'Akses penuh: semua jalan tanpa jendela, termasuk menghapus, database, dan data rahasia. Pakai kalau kamu percaya AI-nya dan punya backup.', 'KapuyPanel tetap selalu bertanya sampai kamu menggantinya, dan semua yang dikerjakan AI tetap tercatat di Aktivitas AI.']], '0.10.1': ['Menghubungkan AI sudah normal lagi', ['Diperbaiki: tombol "Hubungkan semua AI" berhenti karena error npm.', 'Diperbaiki: jendela Izinkan dan pemeriksaan otomatis tidak mau terbuka dari aplikasi yang diunduh.', 'Kalau kamu memakai 0.9.0 atau 0.10.0, silakan perbarui.']], '0.10.0': ['Setiap chat baru langsung kenal KapuyPanel', ['Chat baru otomatis dikenalkan ke KapuyPanel, jadi AI tahu apa saja yang bisa dikerjakan dan caranya.', 'Halaman Koneksi AI punya prompt siap pakai. Salin, lalu tempel di chat mana pun.', 'Bahasa prompt mengikuti bahasa aplikasi: Indonesia, Inggris, atau Mandarin.']], '0.9.0': ['Jalan sendiri', ['KapuyPanel sekarang jalan sendiri. Tidak perlu lagi memasang Node.js.', 'Cukup unduh dan buka.']], '0.8.1': ['Pertama buka lebih lancar', ['Windows lebih mengenali aplikasinya saat pertama kali dibuka.']],
     '0.8.0': ['Kunci tambahan untuk login', ['Kamu bisa menambah kunci ekstra untuk login yang tersimpan.', 'Data login kamu tidak pernah dilihat AI.']], '0.7.0': ['Tempat login yang lebih aman', ['Login yang tersimpan terlindungi di perangkat kamu sendiri.', 'File yang disalin tidak berguna di komputer lain.']],
     '0.6.0': ['Tidak ada yang berubah sebelum kamu klik Izinkan', ['Jendela menunjukkan AI mana yang meminta, websitenya, dan tindakannya.', 'Dua menit tanpa jawaban berarti tidak.', 'Edit dan upload bisa diizinkan 15 menit. Menghapus dan mengubah database selalu bertanya.']], '0.5.0': ['Cek malware otomatis', ['Scan yang hanya membaca berjalan saat chat AI dibuka, paling banyak sekali sehari, dan memberi tahu kalau ada yang mencurigakan.']],
   } },
@@ -145,7 +145,7 @@ const id: Copy = {
     title: 'Tanya jawab', items: [
       ['Apa itu KapuyPanel?', 'Aplikasi Windows yang menyambungkan Claude, Codex, dan Antigravity ke cPanel kamu lewat MCP server di PC kamu. Kamu cukup minta dengan kalimat biasa, misalnya “cek kenapa website saya error 500”.'],
       ['Bisa untuk shared hosting?', 'Bisa, asalkan kamu punya login cPanel. Fitur yang jalan tergantung paket hosting kamu.'],
-      ['Apakah AI bisa mengubah hosting tanpa izin?', 'Membaca data langsung jalan, tetapi setiap perubahan membuka jendela di layar kamu dan menunggu klik. Kamu juga bisa mengizinkan pengeditan selama 15 menit.'],
+      ['Apakah AI bisa mengubah hosting tanpa izin?', 'Membaca data langsung jalan, tetapi setiap perubahan membuka jendela di layar kamu dan menunggu klik. Itu setelan awalnya. Kalau capek klik, pilih Edit otomatis atau Akses penuh di halaman Izin AI.'],
       ['Apakah gratis?', 'Ya, gratis diunduh dan dipakai. AI-nya memakai akun kamu sendiri.'],
       ['Apa saja yang dibutuhkan?', 'Windows 10 atau 11 dan akun cPanel. Tidak perlu memasang apa pun lagi.'],
     ],
@@ -155,7 +155,7 @@ const id: Copy = {
 
 const zh: Copy = {
   metaTitle: 'KapuyPanel：用 Claude、Codex、Antigravity 管理 cPanel',
-  metaText: '免费的 Windows 应用和 cPanel MCP 服务器。用日常语言让 AI 管理你的虚拟主机：文件、邮箱、DNS、数据库、SSL。你点击“允许”之前，什么都不会改变。',
+  metaText: '免费的 Windows 应用和 cPanel MCP 服务器。用日常语言让 AI 管理你的虚拟主机：文件、邮箱、DNS、数据库、SSL。AI 多久问一次，由你决定。',
   keywords: ['cPanel MCP 服务器', 'AI 管理 cPanel', 'Claude cPanel', 'Codex cPanel', '虚拟主机 AI', 'cPanel 中文'],
   skip: '跳到正文', language: '语言', mascot: 'KapuyPanel 吉祥物，一个咧嘴笑的金色史莱姆球',
   nav: { how: '工作原理', features: '功能', app: '应用', security: '安全', get: '下载' },
@@ -193,13 +193,13 @@ const zh: Copy = {
     upload: ['让项目上线', '指定文件夹和网站就行。会被覆盖的文件会先备份。'], error: ['找出故障原因', 'AI 会读取错误日志，指出出错的那一行。'],
     mail: ['创建邮箱地址', '新邮箱和转发，不用翻菜单。'], cron: ['让任务在夜里运行', '用平常的话说时间，定时任务会替你写好。'],
     ssl: ['小锁一直锁好', '查看证书何时到期，在访客发现之前续期。'], undo: ['改变主意了', '删除的文件会进回收站，还能在 cPanel 里找回来。'],
-    data: ['建好数据库', '数据库、用户和权限一次完成。凡是动到数据的操作，都会先问你。'],
+    data: ['建好数据库', '数据库、用户和权限一次完成。凡是动到数据的操作都会先问你，除非你开启了完全访问。'],
   },
   catalog: {
     title: '个 cPanel 函数，说一声就能用', lead: '这就是 AI 搜索的那份列表。名称和 cPanel 一样是英文。能用哪些取决于你的主机套餐。', label: '你想做什么？', hint: '试试 “email”、“cron” 或 “ssl”',
     failed: '列表加载失败，请刷新页面重试。', count: '%b 个函数中的 %a 个', loading: '正在加载列表', none: '没有找到 “%s”', noneHint: '换一个更简单的英文词试试，例如 “domain”。',
     kinds: { read: '直接运行', write: '先问你', secret: '先问你', blocked: '只能由你操作' },
-    rules: ['个只读取，直接运行', '个会改动内容，每次都由你确认', '个会显示机密，也由你确认', '个涉及账户权限，始终禁止 AI 使用'],
+    rules: ['个只读取，直接运行', '个会改动内容，会先问你', '个会显示机密，也会先问你', '个涉及账户权限，始终禁止 AI 使用'],
   },
   app: {
     title: '不用 AI，|也是|好用的应用', alt: 'KapuyPanel 的%s页面，使用示例数据',
@@ -212,7 +212,7 @@ const zh: Copy = {
   },
   start: { title: '三步|就能用', steps: [['下载并打开', '解压后打开 KapuyPanel.exe。两个文件要放在同一个文件夹。不用再安装别的东西。'], ['登录 cPanel', '使用和浏览器里相同的用户名和密码，也可以用 API 令牌。'], ['连接你的 AI', '点击“连接所有 AI”，重新打开编辑器，然后提出要求。']] },
   updates: { title: '更新内容', tr: {
-    '0.10.1': ['连接 AI 恢复正常', ['已修复：点击“连接所有 AI”时因 npm 错误而中断。', '已修复：下载版应用无法打开确认窗口，也无法启动自动检查。', '如果您正在使用 0.9.0 或 0.10.0，请更新。']], '0.10.0': ['新聊天也认识 KapuyPanel', ['新聊天会自动了解 KapuyPanel，AI 知道能做什么、该怎么用。', '“AI 连接”页面提供现成的提示词，复制后粘贴到任意聊天即可。', '提示词语言跟随应用语言：中文、英文或印尼文。']], '0.9.0': ['可以独立运行', ['KapuyPanel 现在可以独立运行，不再需要安装 Node.js。', '下载后打开就能用。']], '0.8.1': ['首次打开更顺畅', ['首次打开时，Windows 能更好地识别这个应用。']],
+    '0.11.0': ['自己决定 AI 多久问一次', ['新增“AI 权限”页面，有三种模式：每次都问、自动编辑、完全访问。', '自动编辑：编辑和上传会直接执行，因为旧版本已保存。删除和修改数据库仍会询问。', '完全访问：所有操作都不再弹窗，包括删除、数据库和机密。请在信任 AI 并且有备份时使用。', '在你更改之前，KapuyPanel 仍然每次都问；AI 做的一切都会记录在“AI 活动”中。']], '0.10.1': ['连接 AI 恢复正常', ['已修复：点击“连接所有 AI”时因 npm 错误而中断。', '已修复：下载版应用无法打开确认窗口，也无法启动自动检查。', '如果您正在使用 0.9.0 或 0.10.0，请更新。']], '0.10.0': ['新聊天也认识 KapuyPanel', ['新聊天会自动了解 KapuyPanel，AI 知道能做什么、该怎么用。', '“AI 连接”页面提供现成的提示词，复制后粘贴到任意聊天即可。', '提示词语言跟随应用语言：中文、英文或印尼文。']], '0.9.0': ['可以独立运行', ['KapuyPanel 现在可以独立运行，不再需要安装 Node.js。', '下载后打开就能用。']], '0.8.1': ['首次打开更顺畅', ['首次打开时，Windows 能更好地识别这个应用。']],
     '0.8.0': ['给登录信息再加一把锁', ['你可以为保存的登录信息再加一把锁。', 'AI 永远看不到你的登录信息。']], '0.7.0': ['登录信息更安全', ['保存的登录信息在你自己的设备上受到保护。', '文件被复制到别的电脑上也没有用。']],
     '0.6.0': ['点击“允许”之前什么都不会改变', ['窗口会显示是哪个 AI、哪个网站、什么操作。', '两分钟没有回应就算拒绝。', '编辑和上传可以允许 15 分钟。删除和修改数据库每次都会询问。']], '0.5.0': ['自动检查恶意软件', ['打开 AI 聊天时进行只读扫描，每天最多一次，发现可疑情况就提醒你。']],
   } },
@@ -220,7 +220,7 @@ const zh: Copy = {
     title: '常见问题', items: [
       ['Claude 能管理我的 cPanel 吗？', '可以。KapuyPanel 在你的电脑上运行 cPanel MCP 服务器，并连接到 Claude、Codex 和 Antigravity。你用日常语言提要求，它使用你自己的 cPanel 账户。'],
       ['支持共享虚拟主机吗？', '只要你能登录 cPanel 就可以。能用哪些函数取决于你的主机套餐。'],
-      ['AI 会不会不问我就改东西？', '读取会直接运行。任何改动都会在你的屏幕上弹出窗口，等你点击。你也可以允许编辑 15 分钟。'],
+      ['AI 会不会不问我就改东西？', '读取会直接运行。任何改动都会在你的屏幕上弹出窗口，等你点击。这是默认设置。如果不想每次都点，可以在“AI 权限”页面选择自动编辑或完全访问。'],
       ['KapuyPanel 免费吗？', '免费下载和使用。AI 工具使用你自己的账户。'],
       ['需要什么条件？', 'Windows 10 或 11，以及一个 cPanel 账户。不用再安装别的东西。'],
     ],
